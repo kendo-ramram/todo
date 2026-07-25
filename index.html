@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할 일 관리</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>할 일 관리</h1>
+      <p class="header-date" id="todayLabel"></p>
+    </header>
+
+    <section class="section today-section">
+      <div class="section-header">
+        <h2>오늘의 할 일</h2>
+        <span class="badge" id="todayCount">0</span>
+      </div>
+      <ul class="todo-list" id="todayList"></ul>
+      <p class="empty-message" id="todayEmpty">오늘 예정된 할 일이 없습니다.</p>
+    </section>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="addTodoBtn">
+        <span class="btn-icon">+</span>
+        새로운 할 일 추가하기
+      </button>
+    </div>
+
+    <section class="section all-section">
+      <div class="section-header">
+        <h2>전체 할 일</h2>
+        <span class="badge" id="allCount">0</span>
+      </div>
+      <ul class="todo-list" id="allList"></ul>
+      <p class="empty-message" id="allEmpty">아직 등록된 할 일이 없습니다.</p>
+    </section>
+  </div>
+
+  <!-- 모달 -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">새로운 할 일</h3>
+        <button class="modal-close" id="modalClose" aria-label="닫기">&times;</button>
+      </div>
+      <form id="todoForm">
+        <div class="form-group">
+          <label for="todoTitle">제목</label>
+          <input type="text" id="todoTitle" placeholder="할 일 제목을 입력하세요" required>
+        </div>
+        <div class="form-group">
+          <label for="todoDetail">상세 내용</label>
+          <textarea id="todoDetail" rows="4" placeholder="할 일에 대한 상세 내용을 입력하세요"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="todoDate">일자</label>
+          <input type="date" id="todoDate" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelBtn">취소</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">추가</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
